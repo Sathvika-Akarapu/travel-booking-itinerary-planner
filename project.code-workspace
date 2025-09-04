@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../PythonCDC"
+		},
+		{
+			"path": "../example"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "example"
+	}
+}

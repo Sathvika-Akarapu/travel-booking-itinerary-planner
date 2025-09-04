@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Itineraries - Travel Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background-image: url('/images/iii.avif');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            color: white;
+        }
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.6);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        table {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            border-collapse: collapse;
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        a {
+            color: #ffc107;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .btn-create {
+            margin-bottom: 20px;
+            display: inline-block;
+            color: white;
+            background-color: #ffc107;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        .btn-create:hover {
+            background-color: #e6b007;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="container">
+            <h1>All Itineraries</h1>
+            <a href="/itineraries/create" class="btn-create">Create New Itinerary</a>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Booking ID</th>
+                        <th>Activities</th>
+                        <th>Date</th>
+                        <th>Details</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="itinerary : ${itineraries}">
+                        <td th:text="${itinerary.id}">1</td>
+                        <td th:text="${itinerary.booking != null ? itinerary.booking.id : 'N/A'}">Booking ID</td>
+                        <td th:text="${itinerary.activities}">Sample activities</td>
+                        <td th:text="${itinerary.date}">2025-06-03</td>
+                        <td th:text="${itinerary.details}">Itinerary details</td>
+                        <td>
+                            <a th:href="@{'/itineraries/edit/' + ${itinerary.id}}">Edit</a> |
+                            <a th:href="@{'/itineraries/delete/' + ${itinerary.id}}"
+                               onclick="return confirm('Are you sure you want to delete this itinerary?');">Delete</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(itineraries)}">
+                        <td colspan="6" style="text-align:center;">No itineraries available.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="|${destination.name} - Details|">Destination Details</title>
+    <meta charset="UTF-8" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-image: url('/images/des.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            color: white;
+        }
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .destination-image {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+        .btn-back {
+            background-color: #ffc107;
+            color: black;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border: none;
+        }
+        .btn-back:hover {
+            background-color: #e0a800;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="container">
+            <a href="/destinations" class="btn btn-back">&larr; Back to Destinations</a>
+            <h1 th:text="${destination.name}">Destination Name</h1>
+            <img th:src="${destination.imageUrl}" alt="Destination Image" class="destination-image my-4" />
+            <p th:text="${destination.description}">Full description of the destination goes here.</p>
+            <hr />
+            <h4>Location:</h4>
+            <p th:text="|${destination.price} USD|">Price details here.</p>
+            <h4>Available Dates:</h4>
+            <p th:text="${destination.availableDates}">Available dates here.</p>
+            <a th:href="@{'/booking/form?destinationId=' + ${destination.id}}" class="btn btn-warning mt-3">Book Now</a>
+        </div>
+    </div>
+</body>
+</html>

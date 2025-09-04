@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Payments List</title>
+    <meta charset="UTF-8" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background-image: url('/images/dd.jpg'); /* Absolute path from static folder */
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .content-container {
+            background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white */
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 50px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+<div class="container content-container">
+    <h2 class="mb-4">All Payments</h2>
+
+    <a href="/payments/create" class="btn btn-primary mb-3">Make New Payment</a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Booking ID</th>
+                <th>Amount ($)</th>
+                <th>Payment Date</th>
+                <th>Payment Method</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="payment : ${payments}">
+                <td th:text="${payment.id}">1</td>
+                <td th:text="${payment.bookingId}">101</td>
+                <td th:text="${payment.amount}">100.00</td>
+                <td th:text="${payment.paymentDate}">2025-06-03</td>
+                <td th:text="${payment.paymentMethod}">Credit Card</td>
+                <td th:text="${payment.status}">Completed</td>
+                <td>
+                    <a th:href="@{/payments/edit/{id}(id=${payment.id})}" class="btn btn-sm btn-warning">Edit</a>
+                    <a th:href="@{/payments/delete/{id}(id=${payment.id})}" 
+                       class="btn btn-sm btn-danger" 
+                       onclick="return confirm('Are you sure you want to delete this payment?');">Delete</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(payments)}">
+                <td colspan="7" class="text-center">No payments found.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="/dashboard" class="btn btn-secondary mt-3">Back to Dashboard</a>
+</div>
+</body>
+</html>
